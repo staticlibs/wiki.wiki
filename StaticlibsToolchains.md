@@ -1,3 +1,6 @@
+CMake Toolchains
+----------------
+
 CMake allows to control toolchain details using [CMAKE_TOOLCHAIN_FILE](https://cmake.org/cmake/help/v3.0/variable/CMAKE_TOOLCHAIN_FILE.html) variable. This variable must point to the "toolchain file" that should specify toolchain-related CMake variables. `CMAKE_TOOLCHAIN_FILE` must be set before the project declaration command.
 
 `CMAKE_TOOLCHAIN_FILE` allows to specify variables like `CMAKE_CXX_COMPILER`, `CMAKE_EXE_LINKER_FLAGS` and `CMAKE_LD`.
@@ -5,6 +8,9 @@ CMake allows to control toolchain details using [CMAKE_TOOLCHAIN_FILE](https://c
 `CMAKE_TOOLCHAIN_FILE` is required for cross-compilation, but also can be used to specify the native toolchain details, e.g. if both GCC and Clang are installed side by side.
 
 Existing `CMAKE_TOOLCHAIN_FILEs` for cross-compilation may be quite complex, see [android one](`CMAKE_TOOLCHAIN_FILE`).
+
+Toolchains provided by Staticlibs
+---------------------------------
 
 Staticlibs provides [its own set of toolchain files](https://github.com/staticlibs/cmake/tree/master/toolchains). Projects can use the following CMake snippet to enable toolchain support:
 
