@@ -7,7 +7,7 @@ CMake allows to control toolchain details using [CMAKE_TOOLCHAIN_FILE](https://c
 
 `CMAKE_TOOLCHAIN_FILE` is required for cross-compilation, but also can be used to specify the native toolchain details, e.g. if both GCC and Clang are installed side by side.
 
-Existing `CMAKE_TOOLCHAIN_FILEs` for cross-compilation may be quite complex, see [android one](`CMAKE_TOOLCHAIN_FILE`).
+Existing `CMAKE_TOOLCHAIN_FILEs` for cross-compilation may be quite complex, see [android one](https://github.com/taka-no-me/android-cmake/blob/master/android.toolchain.cmake).
 
 Toolchains provided by Staticlibs
 ---------------------------------
