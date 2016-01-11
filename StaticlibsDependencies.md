@@ -16,4 +16,6 @@ While most of the points above can be achieved using plain CMake - by collecting
 
 Instead Staticlibs uses `pkg-config` through [staticlib_pkg_check_modules](https://github.com/staticlibs/cmake/blob/master/macros/staticlib_pkg_check_modules.cmake) wrapper for all the dependency management. And dependency details for any selected project can be inspected (after the initial `cmake ..` run) in generated `*.pc` descriptors in `${CMAKE_LIBRARY_OUTPUT_DIRECTORY}/pkgconfig` directory.
 
-See [StaticlibsPkgConfig](https://github.com/staticlibs/wiki/wiki/StaticlibsPkgConfig#using-pkg-config-with-staticlibs) section for more details about `pkg-config` utility.
+See also
+--------
+ - [StaticlibsPkgConfig](https://github.com/staticlibs/wiki/wiki/StaticlibsPkgConfig#using-pkg-config-with-staticlibs) section for more details about `pkg-config` utility.
