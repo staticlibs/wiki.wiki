@@ -73,4 +73,7 @@ Statilibs provides [staticlib_pkg_check_modules](https://github.com/staticlibs/c
     target_include_directories ( ${PROJECT_NAME} BEFORE PRIVATE      
         ${${PROJECT_NAME}_DEPS_PC_INCLUDE_DIRS} )
 
-See [StaticlibsDependencies](https://github.com/staticlibs/wiki/wiki/StaticlibsDependencies) for more details about the `pkg-config` usage in Staticlibs.
+See also
+--------
+
+ - [StaticlibsDependencies](https://github.com/staticlibs/wiki/wiki/StaticlibsDependencies) about the dependencies management in Staticlibs that is done using `pkg-config`
