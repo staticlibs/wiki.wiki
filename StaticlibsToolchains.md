@@ -1,6 +1,3 @@
-CMake Toolchains
-----------------
-
 CMake allows to control toolchain details using [CMAKE_TOOLCHAIN_FILE](https://cmake.org/cmake/help/v3.0/variable/CMAKE_TOOLCHAIN_FILE.html) variable. This variable must point to the "toolchain file" that should specify toolchain-related CMake variables. `CMAKE_TOOLCHAIN_FILE` must be set before the project declaration command.
 
 `CMAKE_TOOLCHAIN_FILE` allows to specify variables like `CMAKE_CXX_COMPILER`, `CMAKE_EXE_LINKER_FLAGS` and `CMAKE_LD`.
