@@ -18,9 +18,9 @@ Staticlibs provides [its own set of toolchain files](https://github.com/staticli
     # toolchain setup
     set ( STATICLIB_TOOLCHAIN linux_amd64_gcc CACHE STRING "toolchain triplet" )
     if ( NOT DEFINED STATICLIB_CMAKE )
-        set ( STATICLIB_CMAKE ${CMAKE_CURRENT_LIST_DIR}/cmake CACHE INTERNAL "" )
-        set ( CMAKE_TOOLCHAIN_FILE ${STATICLIB_CMAKE}/toolchains/${STATICLIB_TOOLCHAIN}.cmake CACHE INTERNAL "" )
+        set ( STATICLIB_CMAKE path/to/cmake CACHE INTERNAL "" )
     endif ( )
+    set ( CMAKE_TOOLCHAIN_FILE ${STATICLIB_CMAKE}/toolchains/${STATICLIB_TOOLCHAIN}.cmake CACHE INTERNAL "" )
     # project
     project ( my_project CXX )
     ...
