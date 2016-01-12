@@ -1,73 +1,60 @@
-How to build Staticlibs projects
-================================
+How to use Staticlibs libraries in your projects
+------------------------------------------------
 
-CMake
------
+ - [Prerequisites](#prerequisites)
+ - [Header-only libs](#header-only-libs)
+ - [Libs with no dependencies](#libs-with-no-dependencies)
+ - [Libs with dependencies](#libs-with-dependencies)
+ - [Builds with different toolchains](#builds-with-different-toolchains)
 
-[CMake](http://cmake.org/) is required for all Staticlibs projects. 
+Prerequisites
+-------------
 
-Minimal supported CMake version is 2.8.12 due to extensive use of [target_compile_options](https://cmake.org/cmake/help/v2.8.12/cmake.html#command:target_compile_options) command that was added in this version.
+[CMake](http://cmake.org/) is required for all Staticlibs projects, see [StaticlibsCMake](https://github.com/staticlibs/wiki/wiki/StaticlibsCMake).
 
-Unfortunately RHEL/CentOS 7 Linux distributions contain only 2.8.11 version of CMake, so custom CMake (e.g. built from sources) is required for them. The following snippet can be used to build CMake 2.8.12.2 on RHEL/CentOS 7 and install it to `/usr/local`:
+`pkg-config` is required for libs with dependencies, see [StaticlibsPkgConfig](https://github.com/staticlibs/wiki/wiki/StaticlibsPkgConfig).
 
-    sudo yum groupinstall -y "Development Tools"
-    git clone https://github.com/Kitware/CMake.git
-    cd CMake
-    git checkout v2.8.12.2
-    ./configure 
-    make
-    sudo make install
-    cmake --version
-    > cmake version 2.8.12.2
+Header only libs
+----------------
 
-Any newer CMake version should work fine so official latest binary downloads for Windows and Brew/MacPorts version for MacOS can be used.
-    
-Pkg-Config
-----------
+Header-only standalone libraries like [staticlib_io](https://github.com/staticlibs/staticlib_io) and [staticlib_ranges](https://github.com/staticlibs/staticlib_ranges) have no requirements on their usage. There are no configure-time headers manipulations in header-only Staticlib projects, so header files can be included directly into the main projects or can be installed manually to `/usr/local`.
 
-[pkg-config](http://www.freedesktop.org/wiki/Software/pkg-config/) utility is required only if selected Staticlibs project has dependencies that are not header-only. Self-contained libraries like [staticlib_httpserver](https://github.com/staticlibs/staticlib_httpserver) or header-only libraries like [staticlib_io](https://github.com/staticlibs/staticlib_io) do *not* require `pkg-config`.
+Staticlib headers usually lives under the `staticlibs/[project_name]` include path and also contain the "exported" headers file: `staticlibs/[project_name].hpp`.
 
-`pkg-config` is used for dependency management. On Linux it allows to choose between bundled and system-provided dependencies ()
+Like all other libs, header-only projects can generate [build-local pkg-config descriptors](https://github.com/staticlibs/wiki/wiki/StaticlibsPkgConfig#build-local-descriptors), but they are completely optional.
 
-#TODO: continue
+Libs with no dependencies
+-------------------------
 
-For Windows users ready-to-use binary version of `pkg-config` can be obtained from [tools_windows_pkgconfig](https://github.com/staticlibs/tools_windows_pkgconfig) repository.
-See [PkgConfig](https://github.com/staticlibs/wiki/wiki/PkgConfig) for Staticlibs-specific details about `pkg-config` usage.
+Standalone libraries like [staticlib_httpserver](https://github.com/staticlibs/staticlib_httpserver) (that actually depends on [ASIO](https://think-async.com/Asio/AsioStandalone) but already includes it as a submodule) can be built like usual CMake projects:
 
-This project depends on a [zlib](https://github.com/madler/zlib) and on a number of Staticlib libraries.
-
-See [StaticlibsDependencies](https://github.com/staticlibs/wiki/wiki/StaticlibsDependencies) for more 
-details about dependency management with Staticlibs.
-
-To build this project manually:
-
- * checkout all the dependent projects
- * configure these projects using the same output directory:
-
-Run:
-
+    git clone --recursive https://github.com/staticlibs/staticlib_httpserver.git
+    cd staticlib_httpserver
     mkdir build
     cd build
-    cmake .. -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=<my_lib_dir>
+    cmake ..
+    cmake --build .
 
- * build all the dependent projects
- * configure this projects using the same output directory and build it:
+On Windows these commands should be run in terminal Visual Studio development command prompt, 
+(e.g. `C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\Shortcuts\VS2013 x86 Native Tools Command Prompt` for VS2013).
 
-To build the library on Windows using Visual Studio 2013 Express run the following commands using
-Visual Studio development command prompt 
-(`C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\Shortcuts\VS2013 x86 Native Tools Command Prompt`):
+On Linux and Mac `-DCMAKE_CXX_FLAGS="--std=c++11"` flag may be required for the `cmake ..` invocation.
 
-    git clone https://github.com/staticlibs/staticlib_unzip.git
-    cd staticlib_unzip
-    mkdir build
-    cd build
-    cmake .. -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=<my_lib_dir>
-    msbuild staticlib_unzip.sln
+Libs with dependencies
+----------------------
 
-To build on other platforms using GCC or Clang with GNU Make:
+To include libraries like [staticlib_serialization](https://github.com/staticlibs/staticlib_serialization) and
+[staticlib_icu](https://github.com/staticlibs/staticlib_icu) into your project, `pkg-config` utility is required to be in `PATH` (see [StaticlibsPkgConfig](https://github.com/staticlibs/wiki/wiki/StaticlibsPkgConfig) for more details).
 
-    cmake .. -DCMAKE_CXX_FLAGS="--std=c++11"
-    make
+All dependent libraries must also be included into the top-level project build as CMake "subdirectories" or be installed into the location accessible to `pkg-config`. Given that, Staticlib projects can be included into top-level project as CMake "subdirectory" and used the same way as other libraries managed with `pkg-config`.
 
-See [StaticlibsToolchains](https://github.com/staticlibs/wiki/wiki/StaticlibsToolchains) for 
-more information about the toolchain setup and cross-compilation.
+See [StaticlibsDependencies](https://github.com/staticlibs/wiki/wiki/StaticlibsDependencies) for more details on dependencies handling.
+
+Builds with different toolchains
+--------------------------------
+
+Building in the way described above, libraries will be built using the default set of compilers flags for the current platform. It may be the expected situation, e.g. when these flags are set in top-level project.
+
+Staticlibs also allows to control the exact set of compiler flags and other build environment details (e.g. for cross-compilation). 
+Predefined toolchain files are contained in [cmake helper repo](https://github.com/staticlibs/cmake),
+that also contains some useful macros. See [StaticlibsToolchains](https://github.com/staticlibs/wiki/wiki/StaticlibsToolchains) for details on toolchains usage.
