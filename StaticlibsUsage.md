@@ -2,20 +2,22 @@ How to use Staticlibs libraries in your projects
 ------------------------------------------------
 
  - [Prerequisites](#prerequisites)
- - [Header-only libs](#header-only-libs)
- - [Libs with no dependencies](#libs-with-no-dependencies)
- - [Libs with dependencies](#libs-with-dependencies)
- - [Builds with different toolchains](#builds-with-different-toolchains)
+ - [External libraries](#external-libraries)
+ - [Staticlibs libraries](#staticlibs-libraries)
 
 Prerequisites
 -------------
 
-[CMake](http://cmake.org/) is required for all Staticlibs projects, see [StaticlibsCMake](https://github.com/staticlibs/wiki/wiki/StaticlibsCMake).
+ - [CMake](http://cmake.org/), see [StaticlibsCMake](https://github.com/staticlibs/wiki/wiki/StaticlibsCMake)
+ - `pkg-config`, see [StaticlibsPkgConfig](https://github.com/staticlibs/wiki/wiki/StaticlibsPkgConfig)
 
-`pkg-config` is required for libs with dependencies, see [StaticlibsPkgConfig](https://github.com/staticlibs/wiki/wiki/StaticlibsPkgConfig).
+External libraries
+------------------
 
-Header only libs
-----------------
+Staticlibs libraries
+--------------------
+
+TODO
 
 Header-only standalone libraries like [staticlib_io](https://github.com/staticlibs/staticlib_io) and [staticlib_ranges](https://github.com/staticlibs/staticlib_ranges) have no requirements on their usage. There are no configure-time headers manipulations in header-only Staticlib projects, so header files can be included directly into the main projects or can be installed manually to `/usr/local`.
 
