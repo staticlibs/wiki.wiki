@@ -1,5 +1,10 @@
-How to use Staticlibs libraries in your projects
-------------------------------------------------
+How to use Staticlibs libraries
+-------------------------------
+
+This page describes how to build and use Staticlibs libraries in "standalone" binary form with existing projects.
+In this scenario top-level project can use any build system (doesn't require to use CMake and any Staticlib-specific bits).
+
+To include Staticlibs libraries as CMake subprojects and use them in "integrated" mode see [StaticlibsPlatform](https://github.com/staticlibs/wiki/wiki/StaticlibsPlatform).
 
  - [Prerequisites](#prerequisites)
  - [External libraries](#external-libraries)
